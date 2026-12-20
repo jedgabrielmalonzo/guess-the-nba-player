@@ -4,219 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b3d91">
 <title>Guess the NBA player</title>
-<meta name="claude:search" content="A basketball trivia game where you guess the NBA player from clues revealed one at a time, picking from four names. Fewer clues earns more points, and each answer pops up the player's photo in team colours. Plays like a who-am-I sports quiz on a dark hardwood court, built for phones.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4e6cf,#15110e);--court:light-dark(#e8cfa6,#221a14);--ink:light-dark(#1d140c,#f6ecdd);--mute:light-dark(#6b5641,#b9a58c);--card:light-dark(#fffaf2,#2b211a);--line:light-dark(#d6b98d,#3d3026);--acc:#ff5a14;--ok:#1f9d55;--bad:#d7263d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0b3d91;--deep:#062a68;--ink:#fff;--soft:#bcd3ff;--acc:#4fc3ff;--ok:#2ee59d;--bad:#ff5a6e}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px);min-height:100%;display:flex;flex-direction:column;gap:14px}
-h1,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
-h1{font-size:clamp(28px,8vw,44px)}
-h1 b{color:var(--acc);font-weight:400}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.stats{display:flex;gap:14px;text-align:center}
-.stats div{font-size:13px;color:var(--mute)}
-.stats strong{display:block;font:400 24px/1 Anton,Impact,sans-serif;color:var(--ink)}
-.bar{height:8px;border-radius:8px;background:var(--court);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
-.stage{position:relative;background:radial-gradient(circle at 50% 120%,transparent 38%,var(--line) 38.4%,var(--line) 39%,transparent 39.4%),var(--court);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
-.stage svg{width:84px;height:auto;filter:drop-shadow(0 6px 10px #0004)}
-.stage p{margin:0;color:var(--mute);font-size:14px}
-.stage .big{font-size:26px}
-.pts{display:inline-block;margin-top:6px;background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:baseline;animation:pop .35s ease-out}
-li span{font-size:13px;color:var(--mute);flex:none;width:52px}
-li.lock{color:var(--mute);border-style:dashed;animation:none;justify-content:center}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:50px;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#clue{background:transparent;border:2px solid var(--acc);color:var(--acc);font-weight:700}
-#clue:disabled{opacity:.4;cursor:default}
-.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.opts button{background:var(--card);border:1px solid var(--line);font-weight:700;font-size:17px;padding:8px 10px;line-height:1.15}
-.opts button:active{transform:scale(.97)}
-.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opts button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
-.go{background:var(--acc);color:#fff;font-weight:700;font-size:18px;width:100%}
+body{margin:0;min-height:100vh;background:linear-gradient(#1257c9,var(--bg) 45%,var(--deep));color:var(--ink);font:600 16px/1.4 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+header{width:100%;display:flex;justify-content:space-between;align-items:center}
+h1{font:400 28px/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.02em}
+.score{background:#ffffff22;border-radius:99px;padding:6px 14px;font-size:15px}
+.photo{width:100%;aspect-ratio:260/190;border-radius:24px;background:radial-gradient(circle at 50% 40%,#2f7cf0,#0a2f73);border:4px solid #ffffff55;overflow:hidden;box-shadow:0 14px 40px #0006}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.name{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.word{display:flex;gap:4px}
+.ch{width:30px;height:42px;border-bottom:4px solid var(--acc);font:400 30px/42px Anton,Impact,sans-serif;text-transform:uppercase}
+.ch.p{border:0;width:12px}
+.ch.new{color:var(--acc)}
+.name.win .ch{color:var(--ok);border-color:var(--ok)}
+.name.lose .ch.miss{color:var(--bad)}
+form{width:100%;display:flex;gap:8px}
+input{flex:1;font:600 18px Barlow,system-ui,sans-serif;padding:0 16px;height:54px;border-radius:14px;border:2px solid transparent;background:#fff;color:#0b2350}
+input:focus{outline:none;border-color:var(--acc)}
+button{font:700 18px Barlow,system-ui,sans-serif;height:54px;border:0;border-radius:14px;padding:0 20px;cursor:pointer;touch-action:manipulation}
+.go{background:var(--acc);color:#04224f}
+.ghost{background:transparent;color:var(--soft);text-decoration:underline;height:44px;font-size:16px}
+#msg{min-height:24px;margin:0;font-size:18px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
 .hide{display:none!important}
-#pop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:9;animation:fade .2s}
-.pc{width:min(340px,100%);background:var(--card);border-radius:26px;padding:22px 20px 20px;text-align:center;animation:zoom .45s cubic-bezier(.2,1.4,.4,1);box-shadow:0 20px 60px #0008}
-.pc .tag{font:400 30px/1 Anton,Impact,sans-serif}
-.pc svg{width:72%;height:auto;margin:10px auto 4px;display:block;filter:drop-shadow(0 10px 16px #0005)}
-.ph{position:relative;margin:12px auto 8px;width:86%;aspect-ratio:260/190;border-radius:20px;border:5px solid;overflow:hidden;animation:zoom .6s .1s both cubic-bezier(.2,1.4,.4,1)}.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.ph b{position:absolute;right:8px;top:8px;border-radius:99px;padding:2px 10px;font:400 20px/1.2 Anton,Impact,sans-serif}
-.pc h2{font:400 30px/1.05 Anton,Impact,sans-serif;margin:4px 0 2px}
-.pc p{margin:0 0 16px;color:var(--mute)}
-.end{text-align:center;display:grid;gap:14px;padding-top:20px}
-.end .big{font-size:72px;color:var(--acc)}
-.small{font-size:13px;color:var(--mute);text-align:center;margin:0}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-@keyframes zoom{from{opacity:0;transform:scale(.4) rotate(-6deg)}}
-@keyframes fade{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <h1>Guess the<br><b>NBA player</b></h1>
-  <div class="stats"><div><strong id="sc">0</strong>Score</div><div><strong id="rd">1/10</strong>Round</div></div>
-</header>
-<div class="bar"><i id="prog" style="width:0"></i></div>
-
-<section id="game">
-  <div class="stage">
-    <div id="mys"></div>
-    <div><p>Who am I?</p><div class="big">Mystery player</div><span class="pts" id="worth">5 pts</span></div>
-  </div>
-  <ol id="clues" style="margin:10px 0"></ol>
-  <button id="clue" style="width:100%;margin-bottom:12px">Show another clue (−1 pt)</button>
-  <div class="opts" id="opts"></div>
-</section>
-
-<section id="end" class="end hide">
-  <p>Final score</p>
-  <div class="big" id="fs">0</div>
-  <p id="msg"></p>
-  <p class="small" id="best"></p>
-  <button class="go" id="again">Play again</button>
-</section>
-
-<p class="small">10 rounds · 5 points if you get it on the first clue, 1 point on the last</p>
+<header><h1>Guess the NBA player</h1><div class="score" id="score">0 / 0</div></header>
+<div class="photo"><img id="img" alt="Mystery NBA player"></div>
+<div class="name" id="name"></div>
+<p id="msg"></p>
+<form id="f" autocomplete="off">
+  <input id="g" placeholder="Type the name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button class="go">Guess</button>
+</form>
+<button class="go hide" id="next" style="width:100%">Next player</button>
+<button class="ghost" id="skip">Give up</button>
 </main>
-
-<div id="pop" class="hide" role="dialog" aria-modal="true" aria-labelledby="pn">
-  <div class="pc">
-    <div class="tag" id="ptag"></div>
-    <div id="pimg"></div>
-    <h2 id="pn"></h2>
-    <p id="pinfo"></p>
-    <button class="go" id="next">Next player</button>
-  </div>
-</div>
-
 <script>
 {
-const T={LAL:['Los Angeles Lakers','#552583','#FDB927'],GSW:['Golden State Warriors','#1D428A','#FFC72C'],BOS:['Boston Celtics','#007A33','#FFFFFF'],CHI:['Chicago Bulls','#CE1141','#000000'],MIA:['Miami Heat','#98002E','#F9A01B'],SAS:['San Antonio Spurs','#000000','#C4CED4'],DAL:['Dallas Mavericks','#00538C','#B8C4CA'],DEN:['Denver Nuggets','#0E2240','#FEC524'],MIL:['Milwaukee Bucks','#00471B','#EEE1C6'],PHI:['Philadelphia 76ers','#006BB6','#ED174C'],OKC:['Oklahoma City Thunder','#007AC1','#EF3B24'],MIN:['Minnesota Timberwolves','#0C2340','#78BE20'],MEM:['Memphis Grizzlies','#5D76A9','#12173F'],POR:['Portland Trail Blazers','#E03A3E','#000000'],PHX:['Phoenix Suns','#1D1160','#E56020'],HOU:['Houston Rockets','#CE1141','#FFFFFF'],ORL:['Orlando Magic','#0077C0','#C4CED4'],CLE:['Cleveland Cavaliers','#860038','#FDBB30'],NOP:['New Orleans Pelicans','#0C2340','#C8102E'],SEA:['Seattle SuperSonics','#00653A','#FFC200'],TOR:['Toronto Raptors','#CE1141','#000000']};
-// [name, team, number, clues hardest → easiest]
-const P=[
-['LeBron James','LAL',23,['Went straight to the NBA from high school in Akron, Ohio','Number 1 pick in the 2003 draft','Won titles with three different franchises','The NBA\'s all-time leading scorer','Nicknamed "King James"']],
-['Stephen Curry','GSW',30,['Played college ball at Davidson','Drafted 7th overall in 2009','His father Dell also played in the NBA','Unanimous MVP in 2016','The NBA\'s all-time leader in made 3-pointers']],
-['Kevin Durant','OKC',35,['Played one season at Texas','Drafted 2nd in 2007 by the Seattle SuperSonics','2014 MVP with Oklahoma City','Back-to-back Finals MVP in 2017 and 2018','Nicknamed "KD" and "Slim Reaper"']],
-['Giannis Antetokounmpo','MIL',34,['Born in Athens to Nigerian parents','Drafted 15th overall in 2013','Back-to-back MVP in 2019 and 2020','Scored 50 in the 2021 title-clinching game','Nicknamed "The Greek Freak"']],
-['Nikola Jokić','DEN',15,['Picked 41st in 2014, announced during a commercial','Center from Sombor, Serbia','Loves harness racing horses','Three-time MVP and 2023 Finals MVP','Nicknamed "The Joker"']],
-['Luka Dončić','DAL',77,['Won a EuroLeague MVP as a teenager with Real Madrid','Drafted 3rd in 2018 and traded on draft night','Rookie of the Year in 2019','Led his team to the 2024 Finals','Slovenian superstar who wears number 77']],
-['Joel Embiid','PHI',21,['Born in Yaoundé, Cameroon','Played one season at Kansas','Missed his first two seasons with injuries','2023 MVP','Fans chanted "Trust the Process" about him']],
-['Shai Gilgeous-Alexander','OKC',2,['Canadian guard from Hamilton, Ontario','Played one season at Kentucky','Drafted 11th in 2018, traded to the Clippers','MVP and Finals MVP in 2025','Known simply as "SGA"']],
-['Jayson Tatum','BOS',0,['Played one season at Duke','Drafted 3rd overall in 2017','Scored 60 in a 2023 All-Star Game','Won the 2024 title','Celtics forward who wears number 0']],
-['Victor Wembanyama','SAS',1,['Played professionally in France as a teen','Listed at about 7 feet 4 inches','Number 1 pick in 2023','Unanimous Rookie of the Year in 2024','Nicknamed "Wemby"']],
-['Anthony Edwards','MIN',5,['Played one season at Georgia','Number 1 pick in 2020','Was a star youth football player in Atlanta','Won Olympic gold in 2024','Nicknamed "Ant-Man"']],
-['Ja Morant','MEM',12,['Played college ball at Murray State','Drafted 2nd overall in 2019','Rookie of the Year in 2020','Famous for huge in-game dunks','Grizzlies point guard who wears 12']],
-['Damian Lillard','POR',0,['Played college ball at Weber State','Drafted 6th overall in 2012','Raps under the name "Dame D.O.L.L.A."','Hit two series-ending buzzer-beaters','Taps his wrist for "Dame Time"']],
-['Kawhi Leonard','SAS',2,['Played college ball at San Diego State','Drafted 15th in 2011 and traded on draft night','Hit a four-bounce buzzer-beater in 2019','Two-time Finals MVP with two teams','Nicknamed "The Klaw"']],
-['James Harden','HOU',13,['Played college ball at Arizona State','Drafted 3rd in 2009 by Oklahoma City','Sixth Man of the Year in 2012','2018 MVP','Famous for his beard and step-back three']],
-['Devin Booker','PHX',1,['Played one season at Kentucky','Drafted 13th overall in 2015','Scored 70 points in a game at age 20','Led his team to the 2021 Finals','Suns guard nicknamed "Book"']],
-['Anthony Davis','LAL',3,['Grew about 8 inches in high school in Chicago','National champion at Kentucky','Number 1 pick in 2012','Won the 2020 title in the bubble','Famous for his unibrow, nicknamed "AD"']],
-['Kyrie Irving','DAL',11,['Born in Melbourne, Australia','Played only 11 games at Duke','Number 1 pick in 2011','Hit the go-ahead three in Game 7 of the 2016 Finals','Wizard-level ball handler nicknamed "Uncle Drew"']],
-['Michael Jordan','CHI',23,['Hit a title-winning shot for North Carolina as a freshman','Drafted 3rd overall in 1984','Briefly left to play minor league baseball','Six titles, six Finals MVPs','"His Airness"']],
-['Kobe Bryant','LAL',24,['Grew up partly in Italy','Drafted 13th in 1996 straight from high school','Scored 81 points in one game','Five titles, wore both 8 and 24','Nicknamed "The Black Mamba"']],
-['Shaquille O\'Neal','LAL',34,['Played college ball at LSU','Number 1 pick in 1992 by Orlando','Three straight Finals MVPs from 2000 to 2002','Also starred in movies and released rap albums','Nicknamed "Shaq" and "The Diesel"']],
-['Tim Duncan','SAS',21,['Born in the U.S. Virgin Islands and was a competitive swimmer','Four years at Wake Forest','Number 1 pick in 1997','Five titles, all with one team','Nicknamed "The Big Fundamental"']],
-['Magic Johnson','LAL',32,['Won the 1979 NCAA title with Michigan State','Number 1 pick in 1979','Played center as a rookie in the Finals and won Finals MVP','Point guard of the "Showtime" teams','Real first name is Earvin']],
-['Larry Bird','BOS',33,['From French Lick, Indiana','Led Indiana State to the 1979 NCAA final','Three straight MVPs from 1984 to 1986','Won three 3-Point Contests in a row','Nicknamed "Larry Legend"']],
-['Kareem Abdul-Jabbar','LAL',33,['Won three NCAA titles at UCLA','Number 1 pick in 1969','Born Lew Alcindor','Six-time MVP','Famous for the "skyhook"']],
-['Dirk Nowitzki','DAL',41,['Born in Würzburg, Germany','Drafted 9th in 1998 and traded on draft night','2007 MVP','Won the 2011 title and Finals MVP','Famous for his one-legged fadeaway']],
-['Hakeem Olajuwon','HOU',34,['Grew up playing soccer in Lagos, Nigeria','Played college ball at Houston','Number 1 pick in 1984','Back-to-back titles in 1994 and 1995','Famous "Dream Shake" post move']],
-['Allen Iverson','PHI',3,['Played college ball at Georgetown','Number 1 pick in 1996','Stepped over Tyronn Lue in the 2001 Finals','2001 MVP at about 6 feet tall','Nicknamed "The Answer"']],
-['Wilt Chamberlain','GSW',13,['Played college ball at Kansas','Once averaged over 50 points in a season','Grabbed 55 rebounds in one game','Scored 100 points in a single game in 1962','Nicknamed "The Big Dipper"']],
-['Dwyane Wade','MIA',3,['Played college ball at Marquette','Drafted 5th in the 2003 draft','2006 Finals MVP','Won three titles with one team','Nicknamed "Flash"']],
-['Chris Paul','NOP',3,['Played college ball at Wake Forest','Drafted 4th overall in 2005','Rookie of the Year in 2006','Over 12,000 career assists','Nicknamed "CP3"']],
-['Yao Ming','HOU',11,['Played for the Shanghai Sharks','Number 1 pick in 2002','Listed at 7 feet 6 inches','Eight-time All-Star with one team','Chinese center who helped grow the NBA in Asia']],
-['Kevin Garnett','BOS',5,['Went straight to the NBA from high school in Chicago','Drafted 5th in 1995','2004 MVP with Minnesota','Yelled "Anything is possible!" after the 2008 title','Nicknamed "The Big Ticket"']],
-['Vince Carter','TOR',15,['Played college ball at North Carolina','Drafted 5th in 1998 and traded on draft night','Played 22 NBA seasons','Won the famous 2000 Slam Dunk Contest','Nicknamed "Air Canada" and "Vinsanity"']],
-['Dennis Rodman','CHI',91,['Played college ball at Southeastern Oklahoma State','Drafted 27th in 1986','Two-time Defensive Player of the Year','Led the league in rebounding seven straight years','Famous for his dyed hair, nicknamed "The Worm"']],
-['Paul Pierce','BOS',34,['Played college ball at Kansas','Drafted 10th in 1998','Survived being stabbed 11 times in 2000','2008 Finals MVP','Nicknamed "The Truth"']]
-];
-const R=10,$=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-P.forEach((p,i)=>p[4]=[2544,201939,201142,203507,203999,1629029,203954,1628983,1628369,1641705,1630162,1629630,203081,202695,201935,1626164,203076,202681,893,977,406,1495,77142,1449,76003,1717,165,947,76375,2548,101108,2397,708,1713,23,1718][i]);
-let S;
+const P=[['LeBron James',2544],['Stephen Curry',201939],['Kevin Durant',201142],['Giannis Antetokounmpo',203507],['Nikola Jokić',203999],['Luka Dončić',1629029],['Joel Embiid',203954],['Shai Gilgeous-Alexander',1628983],['Jayson Tatum',1628369],['Victor Wembanyama',1641705],['Anthony Edwards',1630162],['Ja Morant',1629630],['Damian Lillard',203081],['Kawhi Leonard',202695],['James Harden',201935],['Devin Booker',1626164],['Anthony Davis',203076],['Kyrie Irving',202681],['Michael Jordan',893],['Kobe Bryant',977],["Shaquille O'Neal",406],['Tim Duncan',1495],['Magic Johnson',77142],['Larry Bird',1449],['Kareem Abdul-Jabbar',76003],['Dirk Nowitzki',1717],['Hakeem Olajuwon',165],['Allen Iverson',947],['Wilt Chamberlain',76375],['Dwyane Wade',2548],['Chris Paul',101108],['Yao Ming',2397],['Kevin Garnett',708],['Vince Carter',1713],['Dennis Rodman',23],['Paul Pierce',1718]];
+const $=i=>document.getElementById(i);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+const isL=c=>/\p{L}/u.test(c);
+let order=[],k=-1,cur,shown,done,right=0,total=0,fresh=new Set;
 
-const jersey=(c1,c2,num,name)=>{
-  const tx=c2;
-  const fs=name&&name.length>9?Math.max(11,170/name.length):17;
-  return `<svg viewBox="0 0 200 230" role="img" aria-label="${name?esc(name)+' jersey number '+num:'Mystery jersey'}">
-  <path d="M58 8C72 40 128 40 142 8L168 16C162 52 168 70 182 84V214C130 226 70 226 18 214V84C32 70 38 52 32 16Z" fill="${c1}" stroke="${c2}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M58 8C72 40 128 40 142 8" fill="none" stroke="${c2}" stroke-width="10"/>
-  ${name?`<text x="100" y="${82}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${fs}" fill="${tx}" letter-spacing="1">${esc(name.toUpperCase())}</text>`:''}
-  <text x="100" y="${name?178:170}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${name?86:110}" fill="${tx}" stroke="${c1}" stroke-width="2">${esc(num)}</text></svg>`;
-};
-
-const lastName=n=>n.split(' ').slice(1).join(' ')||n;
-
-function newGame(){
-  const ids=shuffle(P.map((_,i)=>i)).slice(0,R);
-  S={ids,r:0,score:0,shown:1,done:false,ans:null,opts:null,over:false};
-  setupRound();
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function next(){
+  if(++k>=order.length){order=shuffle(P.map((_,i)=>i));k=0}
+  cur=P[order[k]];done=false;fresh=new Set;
+  const chars=[...cur[0]];
+  // hide about half the letters, but keep the first letter of each word
+  shown=chars.map((c,i)=>!isL(c)||i===0||chars[i-1]===' '||chars[i-1]==='-'||Math.random()<.4);
+  $('img').src='img/'+cur[1]+'.webp';
+  $('msg').textContent='';$('g').value='';
+  $('f').classList.remove('hide');$('skip').classList.remove('hide');$('next').classList.add('hide');
+  draw();
 }
-function setupRound(){
-  const id=S.ids[S.r];
-  const others=shuffle(P.map((_,i)=>i).filter(i=>i!==id)).slice(0,3);
-  S.opts=shuffle([id,...others]);S.shown=1;S.done=false;S.ans=null;
-  render();
-}
-function render(){
-  $('game').classList.toggle('hide',S.over);$('end').classList.toggle('hide',!S.over);
-  $('sc').textContent=S.score;$('rd').textContent=Math.min(S.r+1,R)+'/'+R;
-  $('prog').style.width=(S.r+(S.done?1:0))/R*100+'%';
-  if(S.over){
-    $('fs').textContent=S.score;
-    $('msg').textContent=S.score>=40?'Hall of Famer. You know your hoops.':S.score>=25?'All-Star level. Nice work.':S.score>=12?'Solid rotation player.':'Rookie season. Run it back!';
-    let b=0;try{b=Math.max(+localStorage.getItem('nbaBest')||0,S.score);localStorage.setItem('nbaBest',b)}catch(e){}
-    $('best').textContent=b?'Your best: '+b+' of '+R*5:'';
-    $('pop').classList.add('hide');return;
+function draw(state){
+  let i=0,out='';
+  for(const w of cur[0].split(' ')){
+    out+='<div class="word">';
+    for(const c of w){
+      const p=!isL(c),vis=shown[i]||state;
+      out+=`<span class="ch${p?' p':''}${fresh.has(i)?' new':''}${!shown[i]?' miss':''}">${vis?c:''}</span>`;
+      i++;
+    }
+    out+='</div>';i++; // the space
   }
-  const p=P[S.ids[S.r]];
-  $('mys').innerHTML=jersey('#3a3a3a','#8a8a8a','?');
-  $('worth').textContent=(6-S.shown)+(6-S.shown===1?' pt':' pts');
-  $('clues').innerHTML=p[3].map((c,i)=>i<S.shown?`<li><span>Clue ${i+1}</span>${esc(c)}</li>`:'').join('')+(S.shown<5?`<li class="lock">${5-S.shown} more clue${5-S.shown>1?'s':''} hidden</li>`:'');
-  $('clue').disabled=S.shown>=5||S.done;
-  $('opts').innerHTML=S.opts.map(i=>{
-    let c='';if(S.done){if(i===S.ids[S.r])c='ok';else if(i===S.ans)c='bad'}
-    return `<button data-i="${i}" class="${c}" ${S.done?'disabled':''}>${esc(P[i][0])}</button>`}).join('');
-  if(S.done)showPop();else $('pop').classList.add('hide');
+  const n=$('name');n.innerHTML=out;n.className='name'+(state?' '+state:'');
 }
-function showPop(){
-  const p=P[S.ids[S.r]],t=T[p[1]],ok=S.ans===S.ids[S.r];
-  $('ptag').textContent=ok?'Bucket! +'+(6-S.shown):'Airball!';
-  $('ptag').style.color=ok?'var(--ok)':'var(--bad)';
-  $('pimg').innerHTML=`<div class="ph" style="background:${t[1]};border-color:${t[2]}"><img src="img/${p[4]}.webp" alt="${esc(p[0])}"><b style="background:${t[2]};color:${t[1]}">#${esc(p[2])}</b></div>`;
-  $('pimg').querySelector('img').onerror=()=>{$('pimg').innerHTML=jersey(t[1],t[2],p[2],lastName(p[0]))};
-  $('pn').textContent=p[0];
-  $('pinfo').textContent=t[0]+' · #'+p[2];
-  $('next').textContent=S.r+1>=R?'See final score':'Next player';
-  $('pop').classList.remove('hide');
-  setTimeout(()=>$('next').focus({preventScroll:true}),50);
+function finish(win){
+  done=true;total++;if(win)right++;
+  $('score').textContent=right+' / '+total;
+  draw(win?'win':'lose');
+  $('msg').textContent=win?'Correct! That\u2019s '+cur[0]+'.':'It was '+cur[0]+'.';
+  $('msg').style.color=win?'var(--ok)':'var(--bad)';
+  $('f').classList.add('hide');$('skip').classList.add('hide');$('next').classList.remove('hide');
+  $('g').blur();
 }
-$('clue').onclick=()=>{if(S.shown<5&&!S.done){S.shown++;render()}};
-$('opts').onclick=e=>{
-  const b=e.target.closest('button');if(!b||S.done)return;
-  S.ans=+b.dataset.i;S.done=true;
-  if(S.ans===S.ids[S.r])S.score+=6-S.shown;
-  render();
+$('f').onsubmit=e=>{
+  e.preventDefault();if(done)return;
+  const g=norm($('g').value);if(!g)return;
+  const full=norm(cur[0]),last=norm(cur[0].split(' ').slice(1).join(' '));
+  if(g===full||g===last){finish(true);return}
+  // wrong: reveal one more letter as a hint
+  const hidden=shown.map((s,i)=>s?-1:i).filter(i=>i>=0);
+  fresh=new Set;
+  if(hidden.length>1){const r=hidden[Math.random()*hidden.length|0];shown[r]=true;fresh.add(r)}
+  draw();
+  $('msg').style.color='var(--soft)';
+  $('msg').textContent=hidden.length>1?'Not quite. Here\u2019s another letter.':'Not quite. One letter left!';
+  const f=$('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+  $('g').select();
 };
-$('next').onclick=()=>{S.r++;if(S.r>=R){S.over=true;render()}else setupRound()};
-$('again').onclick=newGame;
-addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('pop').classList.contains('hide')){e.preventDefault();$('next').click()}});
-
-const start=d=>{if(d&&d.ids&&d.ids.every(i=>P[i])){S=d;render()}else newGame()};
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+$('skip').onclick=()=>{if(!done)finish(false)};
+$('next').onclick=next;
+order=shuffle(P.map((_,i)=>i));next();
 }
 </script>
 </body>
